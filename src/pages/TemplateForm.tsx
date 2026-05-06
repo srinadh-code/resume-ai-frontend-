@@ -22,6 +22,13 @@ import {
 
 // --- SUB-COMPONENTS ---
 
+
+declare global {
+  interface Window {
+    html2pdf: any;
+  }
+}
+
 const SectionHeader = ({ icon: Icon, title, isOpen, onToggle }) => (
   <button 
     onClick={onToggle}
@@ -150,6 +157,7 @@ const handleCustomChange = (sectionIndex, itemIndex, value) => {
   setForm({ ...form, customSections: updated });
 };
 
+
   const downloadPDF = () => {
   if (!resumeRef.current) return;
 
@@ -164,7 +172,7 @@ const handleCustomChange = (sectionIndex, itemIndex, value) => {
     html2canvas: { scale: 2, useCORS: true },
     jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
 
-    // 🔥 THIS FIXES YOUR ISSUE
+    //  THIS FIXES YOUR ISSUE
     pagebreak: {
       mode: ["avoid-all", "css", "legacy"]
     }
