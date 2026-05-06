@@ -145,10 +145,14 @@
   page-break-inside: avoid;
 }  */
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Resume PDF Fix */
 
 .resume-page {
   width: 210mm;
-  min-height: 297mm;
   box-sizing: border-box;
   background: white;
 }
@@ -156,6 +160,12 @@
 .no-break {
   break-inside: avoid;
   page-break-inside: avoid;
+}
+
+@media print {
+  .resume-page {
+    width: 210mm;
+  }
 }
 .resume1-page section {
   break-inside: avoid;

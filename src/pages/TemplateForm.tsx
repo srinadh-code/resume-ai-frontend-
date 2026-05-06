@@ -747,7 +747,6 @@
 // };
 
 
-
 import React, { useState, useRef, useEffect } from "react";
 import {
   Plus,
@@ -853,8 +852,34 @@ export default function TemplateForm() {
   });
 
   useEffect(() => {
+    const style = document.createElement("style");
+    style.innerHTML = `
+      .resume-page {
+        width: 210mm;
+        box-sizing: border-box;
+        background: white;
+      }
+
+      .no-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      @media print {
+        .resume-page {
+          width: 210mm;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
     const loadScript = (src) => {
       return new Promise((resolve) => {
+        if (window.html2pdf) {
+          resolve();
+          return;
+        }
+
         const script = document.createElement("script");
         script.src = src;
         script.onload = resolve;
@@ -862,20 +887,22 @@ export default function TemplateForm() {
       });
     };
 
-    Promise.all([
-      loadScript(
-        "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
-      ),
-    ]).then(() => setLibsLoaded(true));
+    loadScript(
+      "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+    ).then(() => {
+      setLibsLoaded(true);
+    });
+
+    return () => {
+      document.head.removeChild(style);
+    };
   }, []);
 
-  const toggleSection = (sect) => {
+  const toggleSection = (sect) =>
     setActiveSections((prev) => ({ ...prev, [sect]: !prev[sect] }));
-  };
 
-  const addItem = (field, obj) => {
+  const addItem = (field, obj) =>
     setForm((prev) => ({ ...prev, [field]: [...prev[field], obj] }));
-  };
 
   const removeItem = (field, index) => {
     const updated = [...form[field]];
@@ -912,23 +939,20 @@ export default function TemplateForm() {
   };
 
   const downloadPDF = () => {
-    if (!resumeRef.current) return;
+    if (!resumeRef.current || !window.html2pdf) return;
 
     setIsDownloading(true);
 
     const opt = {
-      margin: 0,
+      margin: [0, 0, 0, 0],
       filename: `${form.full_name.replace(/\s+/g, "_")}_Resume.pdf`,
-
-      image: {
-        type: "jpeg",
-        quality: 0.98,
-      },
+      image: { type: "jpeg", quality: 0.98 },
 
       html2canvas: {
         scale: 2,
         useCORS: true,
         scrollY: 0,
+        letterRendering: true,
       },
 
       jsPDF: {
@@ -939,6 +963,7 @@ export default function TemplateForm() {
 
       pagebreak: {
         mode: ["css", "legacy"],
+        avoid: ".no-break",
       },
     };
 
@@ -952,7 +977,6 @@ export default function TemplateForm() {
 
   return (
     <div className="flex h-screen bg-slate-100 overflow-hidden font-sans">
-      {/* LEFT FORM */}
       <div className="w-full md:w-[450px] lg:w-[550px] h-full bg-white shadow-xl flex flex-col z-10">
         <header className="p-6 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0">
           <div className="flex items-center gap-2">
@@ -979,7 +1003,6 @@ export default function TemplateForm() {
         </header>
 
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
-          {/* BASIC */}
           <div className="space-y-4">
             <SectionHeader
               icon={User}
@@ -1059,7 +1082,6 @@ export default function TemplateForm() {
             )}
           </div>
 
-          {/* EXPERIENCE */}
           <div className="space-y-4">
             <SectionHeader
               icon={Briefcase}
@@ -1143,7 +1165,6 @@ export default function TemplateForm() {
             )}
           </div>
 
-          {/* SKILLS */}
           <div className="space-y-4">
             <SectionHeader
               icon={Code}
@@ -1188,7 +1209,6 @@ export default function TemplateForm() {
             )}
           </div>
 
-          {/* EDUCATION */}
           <div className="space-y-4">
             <SectionHeader
               icon={User}
@@ -1268,7 +1288,6 @@ export default function TemplateForm() {
             )}
           </div>
 
-          {/* PROJECTS */}
           <div className="space-y-4">
             <SectionHeader
               icon={Code}
@@ -1365,7 +1384,6 @@ export default function TemplateForm() {
             )}
           </div>
 
-          {/* CUSTOM */}
           <div className="space-y-4">
             <SectionHeader
               icon={FileText}
@@ -1420,7 +1438,6 @@ export default function TemplateForm() {
         </div>
       </div>
 
-      {/* RIGHT PREVIEW */}
       <div className="hidden md:flex flex-1 bg-slate-200 p-10 overflow-y-auto justify-center">
         <div
           ref={resumeRef}
