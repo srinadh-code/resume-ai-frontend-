@@ -135,10 +135,6 @@
     @apply border-primary bg-accent;
   }
   
-  .resume-page {
-  width: 210mm;
-  min-height: 297mm;
-}
 
 .resume-page * {
   break-inside: avoid;
