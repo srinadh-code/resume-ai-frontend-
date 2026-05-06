@@ -210,10 +210,13 @@ const downloadPDF = async () => {
       orientation: "portrait",
     },
 
+    // pagebreak: {
+    //   mode: ["css", "legacy"],
+    //   avoid: ["section", ".avoid-break"],
+    // },
     pagebreak: {
-      mode: ["css", "legacy"],
-      avoid: ["section", ".avoid-break"],
-    },
+  mode: ["css", "legacy"],
+},
   };
 
   await window.html2pdf()
@@ -393,7 +396,7 @@ const downloadPDF = async () => {
 
       {/* PREVIEW PANEL */}
       <div className="flex-1 bg-slate-300 p-8 overflow-y-auto flex justify-center items-start">
-        <div ref={resumeRef} className="resume1-page w-[210mm] min-h-[297mm] bg-white shadow-2xl flex flex-col text-slate-800 p-0 m-0">
+        <div ref={resumeRef} className="resume1-page w-[210mm] bg-white shadow-2xl flex flex-col text-slate-800 p-0 m-0">
           
           {/* MODERN HEADER */}
           <header className="px-12 py-12">
