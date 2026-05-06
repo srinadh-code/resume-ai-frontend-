@@ -745,8 +745,6 @@
 
 //   );
 // };
-
-
 import React, { useState, useRef, useEffect } from "react";
 import {
   Plus,
@@ -828,6 +826,7 @@ export default function TemplateForm() {
       "Detail-oriented software engineer with a focus on building accessible and scalable web applications.",
 
     skills: [{ name: "React" }, { name: "TypeScript" }, { name: "Tailwind CSS" }],
+
     experiences: [
       {
         job_title: "Senior Developer",
@@ -852,27 +851,6 @@ export default function TemplateForm() {
   });
 
   useEffect(() => {
-    const style = document.createElement("style");
-    style.innerHTML = `
-      .resume-page {
-        width: 210mm;
-        box-sizing: border-box;
-        background: white;
-      }
-
-      .no-break {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      @media print {
-        .resume-page {
-          width: 210mm;
-        }
-      }
-    `;
-    document.head.appendChild(style);
-
     const loadScript = (src) => {
       return new Promise((resolve) => {
         if (window.html2pdf) {
@@ -892,28 +870,38 @@ export default function TemplateForm() {
     ).then(() => {
       setLibsLoaded(true);
     });
-
-    return () => {
-      document.head.removeChild(style);
-    };
   }, []);
 
-  const toggleSection = (sect) =>
-    setActiveSections((prev) => ({ ...prev, [sect]: !prev[sect] }));
+  const toggleSection = (sect) => {
+    setActiveSections((prev) => ({
+      ...prev,
+      [sect]: !prev[sect],
+    }));
+  };
 
-  const addItem = (field, obj) =>
-    setForm((prev) => ({ ...prev, [field]: [...prev[field], obj] }));
+  const addItem = (field, obj) => {
+    setForm((prev) => ({
+      ...prev,
+      [field]: [...prev[field], obj],
+    }));
+  };
 
   const removeItem = (field, index) => {
     const updated = [...form[field]];
     updated.splice(index, 1);
-    setForm({ ...form, [field]: updated });
+    setForm({
+      ...form,
+      [field]: updated,
+    });
   };
 
   const handleArrayChange = (field, index, key, value) => {
     const updated = [...form[field]];
     updated[index][key] = value;
-    setForm({ ...form, [field]: updated });
+    setForm({
+      ...form,
+      [field]: updated,
+    });
   };
 
   const addCustomSection = () => {
@@ -921,7 +909,10 @@ export default function TemplateForm() {
       ...prev,
       customSections: [
         ...prev.customSections,
-        { title: "New Section", items: [""] },
+        {
+          title: "New Section",
+          items: [""],
+        },
       ],
     }));
   };
@@ -929,13 +920,19 @@ export default function TemplateForm() {
   const addCustomItem = (sectionIndex) => {
     const updated = [...form.customSections];
     updated[sectionIndex].items.push("");
-    setForm({ ...form, customSections: updated });
+    setForm({
+      ...form,
+      customSections: updated,
+    });
   };
 
   const handleCustomChange = (sectionIndex, itemIndex, value) => {
     const updated = [...form.customSections];
     updated[sectionIndex].items[itemIndex] = value;
-    setForm({ ...form, customSections: updated });
+    setForm({
+      ...form,
+      customSections: updated,
+    });
   };
 
   const downloadPDF = () => {
@@ -946,13 +943,18 @@ export default function TemplateForm() {
     const opt = {
       margin: [0, 0, 0, 0],
       filename: `${form.full_name.replace(/\s+/g, "_")}_Resume.pdf`,
-      image: { type: "jpeg", quality: 0.98 },
+
+      image: {
+        type: "jpeg",
+        quality: 0.98,
+      },
 
       html2canvas: {
         scale: 2,
         useCORS: true,
         scrollY: 0,
-        letterRendering: true,
+        windowWidth: resumeRef.current.scrollWidth,
+        windowHeight: resumeRef.current.scrollHeight,
       },
 
       jsPDF: {
@@ -963,7 +965,6 @@ export default function TemplateForm() {
 
       pagebreak: {
         mode: ["css", "legacy"],
-        avoid: ".no-break",
       },
     };
 
@@ -977,6 +978,7 @@ export default function TemplateForm() {
 
   return (
     <div className="flex h-screen bg-slate-100 overflow-hidden font-sans">
+      {/* LEFT SIDE FORM */}
       <div className="w-full md:w-[450px] lg:w-[550px] h-full bg-white shadow-xl flex flex-col z-10">
         <header className="p-6 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0">
           <div className="flex items-center gap-2">
@@ -1003,6 +1005,7 @@ export default function TemplateForm() {
         </header>
 
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
+          {/* BASIC */}
           <div className="space-y-4">
             <SectionHeader
               icon={User}
@@ -1018,7 +1021,10 @@ export default function TemplateForm() {
                   placeholder="Jane Doe"
                   value={form.full_name}
                   onChange={(e) =>
-                    setForm({ ...form, full_name: e.target.value })
+                    setForm({
+                      ...form,
+                      full_name: e.target.value,
+                    })
                   }
                 />
 
@@ -1028,7 +1034,10 @@ export default function TemplateForm() {
                     placeholder="jane@example.com"
                     value={form.email}
                     onChange={(e) =>
-                      setForm({ ...form, email: e.target.value })
+                      setForm({
+                        ...form,
+                        email: e.target.value,
+                      })
                     }
                   />
 
@@ -1037,7 +1046,10 @@ export default function TemplateForm() {
                     placeholder="+1 234..."
                     value={form.phone}
                     onChange={(e) =>
-                      setForm({ ...form, phone: e.target.value })
+                      setForm({
+                        ...form,
+                        phone: e.target.value,
+                      })
                     }
                   />
                 </div>
@@ -1047,7 +1059,10 @@ export default function TemplateForm() {
                   placeholder="San Francisco, CA"
                   value={form.location}
                   onChange={(e) =>
-                    setForm({ ...form, location: e.target.value })
+                    setForm({
+                      ...form,
+                      location: e.target.value,
+                    })
                   }
                 />
 
@@ -1056,7 +1071,10 @@ export default function TemplateForm() {
                   placeholder="https://linkedin.com/in/yourname"
                   value={form.linkedin}
                   onChange={(e) =>
-                    setForm({ ...form, linkedin: e.target.value })
+                    setForm({
+                      ...form,
+                      linkedin: e.target.value,
+                    })
                   }
                 />
 
@@ -1065,7 +1083,10 @@ export default function TemplateForm() {
                   placeholder="https://github.com/yourname"
                   value={form.github}
                   onChange={(e) =>
-                    setForm({ ...form, github: e.target.value })
+                    setForm({
+                      ...form,
+                      github: e.target.value,
+                    })
                   }
                 />
 
@@ -1075,13 +1096,17 @@ export default function TemplateForm() {
                   placeholder="Describe your career goals..."
                   value={form.summary}
                   onChange={(e) =>
-                    setForm({ ...form, summary: e.target.value })
+                    setForm({
+                      ...form,
+                      summary: e.target.value,
+                    })
                   }
                 />
               </div>
             )}
           </div>
 
+          {/* EXPERIENCE */}
           <div className="space-y-4">
             <SectionHeader
               icon={Briefcase}
@@ -1165,6 +1190,7 @@ export default function TemplateForm() {
             )}
           </div>
 
+          {/* SKILLS */}
           <div className="space-y-4">
             <SectionHeader
               icon={Code}
@@ -1209,6 +1235,7 @@ export default function TemplateForm() {
             )}
           </div>
 
+          {/* EDUCATION */}
           <div className="space-y-4">
             <SectionHeader
               icon={User}
@@ -1288,6 +1315,7 @@ export default function TemplateForm() {
             )}
           </div>
 
+          {/* PROJECTS */}
           <div className="space-y-4">
             <SectionHeader
               icon={Code}
@@ -1384,6 +1412,7 @@ export default function TemplateForm() {
             )}
           </div>
 
+          {/* CUSTOM SECTIONS */}
           <div className="space-y-4">
             <SectionHeader
               icon={FileText}
@@ -1402,7 +1431,10 @@ export default function TemplateForm() {
                       onChange={(e) => {
                         const updated = [...form.customSections];
                         updated[i].title = e.target.value;
-                        setForm({ ...form, customSections: updated });
+                        setForm({
+                          ...form,
+                          customSections: updated,
+                        });
                       }}
                     />
 
@@ -1438,11 +1470,13 @@ export default function TemplateForm() {
         </div>
       </div>
 
+      {/* RIGHT SIDE PREVIEW */}
       <div className="hidden md:flex flex-1 bg-slate-200 p-10 overflow-y-auto justify-center">
         <div
           ref={resumeRef}
           className="resume-page w-[210mm] bg-white shadow-2xl p-[12mm] text-slate-800"
         >
+          {/* HEADER */}
           <div className="border-b-4 border-slate-800 pb-5 mb-5">
             <h1 className="text-4xl font-black uppercase mb-2">
               {form.full_name || "Your Name"}
@@ -1477,8 +1511,9 @@ export default function TemplateForm() {
             </div>
           </div>
 
+          {/* SUMMARY */}
           {form.summary && (
-            <section className="no-break mb-4">
+            <section className="mb-4">
               <div className="flex items-center gap-2 mb-2">
                 <h2 className="text-sm font-bold text-blue-600 uppercase">
                   Summary
@@ -1489,8 +1524,9 @@ export default function TemplateForm() {
             </section>
           )}
 
+          {/* EDUCATION */}
           {form.educations?.length > 0 && (
-            <section className="no-break mb-4">
+            <section className="mb-4">
               <div className="flex items-center gap-2 mb-2">
                 <h2 className="text-sm font-bold text-blue-600 uppercase">
                   Education
@@ -1510,8 +1546,9 @@ export default function TemplateForm() {
             </section>
           )}
 
+          {/* SKILLS */}
           {form.skills?.length > 0 && (
-            <section className="no-break mb-4">
+            <section className="mb-4">
               <div className="flex items-center gap-2 mb-2">
                 <h2 className="text-sm font-bold text-blue-600 uppercase">
                   Skills
@@ -1529,8 +1566,9 @@ export default function TemplateForm() {
             </section>
           )}
 
+          {/* PROJECTS */}
           {form.projects?.length > 0 && (
-            <section className="no-break mb-4">
+            <section className="mb-4">
               <div className="flex items-center gap-2 mb-3">
                 <h2 className="text-sm font-bold text-blue-600 uppercase">
                   Projects
@@ -1588,8 +1626,9 @@ export default function TemplateForm() {
             </section>
           )}
 
+          {/* CUSTOM */}
           {form.customSections?.length > 0 && (
-            <section className="no-break mb-4">
+            <section className="mb-4">
               {form.customSections.map((section, i) => (
                 <div key={i} className="mb-3">
                   <div className="flex items-center gap-2 mb-2">
@@ -1609,8 +1648,9 @@ export default function TemplateForm() {
             </section>
           )}
 
+          {/* EXPERIENCE */}
           {form.experiences?.length > 0 && (
-            <section className="no-break mb-4">
+            <section className="mb-4">
               <div className="flex items-center gap-2 mb-2">
                 <h2 className="text-sm font-bold text-blue-600 uppercase">
                   Experience

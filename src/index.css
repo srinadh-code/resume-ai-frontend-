@@ -155,7 +155,6 @@
   background: white;
 }
 
-/* IMPORTANT: don't avoid all breaks */
 .no-break {
   break-inside: auto;
   page-break-inside: auto;
