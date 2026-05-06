@@ -149,23 +149,16 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Resume PDF Fix */
-
 .resume-page {
   width: 210mm;
   box-sizing: border-box;
   background: white;
 }
 
+/* IMPORTANT: don't avoid all breaks */
 .no-break {
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-
-@media print {
-  .resume-page {
-    width: 210mm;
-  }
+  break-inside: auto;
+  page-break-inside: auto;
 }
 .resume1-page section {
   break-inside: avoid;
