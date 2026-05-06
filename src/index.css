@@ -135,12 +135,25 @@
     @apply border-primary bg-accent;
   }
   
-
+/* 
 .resume-page {
   zoom: 1;
 }
 
 .resume-page * {
+  break-inside: avoid;
+  page-break-inside: avoid;
+} */
+
+
+.resume-page {
+  width: 210mm;
+  height: 297mm;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.no-break {
   break-inside: avoid;
   page-break-inside: avoid;
 }
