@@ -169,7 +169,12 @@ const handleCustomChange = (sectionIndex, itemIndex, value) => {
     margin: 0,
     filename: `${form.full_name.replace(/\s+/g, "_")}_Resume.pdf`,
     image: { type: "jpeg", quality: 1 },
-    html2canvas: { scale: 1.5, useCORS: true },
+    // html2canvas: { scale: 1.5, useCORS: true },
+    html2canvas: {
+  scale: 2,
+  useCORS: true,
+  letterRendering: true,
+},
     jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
 
     //  THIS FIXES YOUR ISSUE
@@ -501,7 +506,7 @@ const handleCustomChange = (sectionIndex, itemIndex, value) => {
 <div className="hidden md:flex flex-1 bg-slate-200 p-10 overflow-y-auto justify-center">
   <div
     ref={resumeRef}
-    className="resume-page w-[210mm] min-h-[297mm] h-fit bg-white shadow-2xl p-16 flex flex-col gap-8 text-slate-800"
+    className="resume-page w-[210mm] min-h-[297mm] bg-white shadow-2xl p-16 flex flex-col gap-8 text-slate-800"
   >
 
     {/* HEADER */}

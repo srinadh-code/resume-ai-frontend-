@@ -136,6 +136,10 @@
   }
   
 
+.resume-page {
+  zoom: 1;
+}
+
 .resume-page * {
   break-inside: avoid;
   page-break-inside: avoid;
