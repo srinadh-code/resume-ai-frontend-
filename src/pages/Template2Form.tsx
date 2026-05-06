@@ -422,9 +422,11 @@ const downloadPDF = async () => {
             </div>
           </header>
 
-          <div className="flex flex-1">
+          {/* <div className="block"> */}
+          <div className="flex flex-col gap-8 px-12 py-10">
             {/* MAIN COLUMN (LEFT) */}
-            <div className="flex-[1.6] px-12 py-10 space-y-10 border-r border-slate-100">
+            {/* <div className="flex-[1.6] px-12 py-10 space-y-10 border-r border-slate-100"> */}
+            {/* <div className="px-12 py-10 space-y-10 border-r border-slate-100"> */}
               
               {/* Summary */}
               <section>
@@ -493,10 +495,11 @@ const downloadPDF = async () => {
                   </ul>
                 </section>
               ))}
-            </div>
+            {/* </div> */}
 
             {/* SIDEBAR COLUMN (RIGHT) */}
-            <div className="flex-1 bg-slate-50/50 px-8 py-10">
+            {/* <div className="flex-1 bg-slate-50/50 px-8 py-10"> */}
+            {/* <div className="bg-slate-50/50 px-8 py-10"> */}
               
               {/* Technical Skills */}
               <section className="mb-12">
@@ -550,7 +553,7 @@ const downloadPDF = async () => {
                 </section>
               ))}
 
-            </div>
+            {/* </div> */}
           </div>
           
           {/* FOOTER STRIP */}
