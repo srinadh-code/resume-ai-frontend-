@@ -101,9 +101,10 @@ export default function App() {
       document.head.appendChild(script);
     });
     Promise.all([
-      loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'),
-      loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js')
-    ]).then(() => setLibsLoaded(true));
+  loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'),
+  loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),
+  loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js')
+]).then(() => setLibsLoaded(true));
   }, []);
 
   const toggleSection = (sect) => setActiveSections(prev => ({ ...prev, [sect]: !prev[sect] }));
@@ -138,70 +139,40 @@ export default function App() {
     updated[sIdx].items.splice(iIdx, 1);
     setForm({ ...form, customSections: updated });
   };
-  const downloadPDF = async () => {
-  if (!resumeRef.current || !libsLoaded) return;
 
-  setIsDownloading(true);
+  // const downloadPDF = async () => {
+  // if (!resumeRef.current || !libsLoaded) return;
 
-  try {
-    const pdf = new window.jspdf.jsPDF("p", "mm", "a4");
+  // setIsDownloading(true);
 
-    const pageHeightPx = 1122; // A4 height in px (approx)
+  // try {
+  //   const pdf = new window.jspdf.jsPDF("p", "mm", "a4");
 
-    const totalHeight = resumeRef.current.scrollHeight;
+  //   const pageHeightPx = 1122; // A4 height in px (approx)
 
-    let currentPosition = 0;
-    let pageIndex = 0;
+  //   const totalHeight = resumeRef.current.scrollHeight;
 
-    while (currentPosition < totalHeight) {
-      const canvas = await window.html2canvas(resumeRef.current, {
-        scale: 2,
-        useCORS: true,
-        y: currentPosition,
-        height: pageHeightPx,
-        windowHeight: pageHeightPx
-      });
+  //   let currentPosition = 0;
+  //   let pageIndex = 0;
 
-      const imgData = canvas.toDataURL("image/jpeg", 0.9);
+    // while (currentPosition < totalHeight) {
+    //   const canvas = await window.html2canvas(resumeRef.current, {
+    //     scale: 2,
+    //     useCORS: true,
+    //     y: currentPosition,
+    //     height: pageHeightPx,
+    //     windowHeight: pageHeightPx
+    //   });
 
-      if (pageIndex > 0) pdf.addPage();
+    //   const imgData = canvas.toDataURL("image/jpeg", 0.9);
 
-      pdf.addImage(imgData, "JPEG", 0, 0, 210, 297);
+    //   if (pageIndex > 0) pdf.addPage();
 
-      currentPosition += pageHeightPx;
-      pageIndex++;
-    }
+//       pdf.addImage(imgData, "JPEG", 0, 0, 210, 297);
 
-    pdf.save(`${form.full_name}_Resume.pdf`);
-
-  } finally {
-    setIsDownloading(false);
-  }
-};
-//   const downloadPDF = async () => {
-//   if (!resumeRef.current || !libsLoaded) return;
-//   setIsDownloading(true);
-
-//   try {
-//     const canvas = await window.html2canvas(resumeRef.current, {
-//       scale: 1.5,              // 🔥 reduced
-//       useCORS: true,
-//       backgroundColor: "#ffffff"
-//     });
-
-//     const imgData = canvas.toDataURL('image/jpeg', 0.9); // 🔥 more compression
-
-//     const pdf = new window.jspdf.jsPDF({
-//       orientation: 'portrait',
-//       unit: 'mm',
-//       format: 'a4',
-//       compress: true           // 🔥 extra compression
-//     });
-
-//     const pdfWidth = pdf.internal.pageSize.getWidth();
-//     const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
-
-//     pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight);
+//       currentPosition += pageHeightPx;
+//       pageIndex++;
+//     }
 
 //     pdf.save(`${form.full_name}_Resume.pdf`);
 
@@ -210,20 +181,49 @@ export default function App() {
 //   }
 // };
 
-  // const downloadPDF = async () => {
-  //   if (!resumeRef.current || !libsLoaded) return;
-  //   setIsDownloading(true);
-  //   try {
-  //     const canvas = await window.html2canvas(resumeRef.current, { scale: 2, useCORS: true });
-  //     const imgData = canvas.toDataURL('image/png');
-  //     const pdf = new window.jspdf.jsPDF('p', 'mm', 'a4');
-  //     const imgProps = pdf.getImageProperties(imgData);
-  //     const pdfWidth = pdf.internal.pageSize.getWidth();
-  //     const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
-  //     pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
-  //     pdf.save(`${form.full_name.replace(/\s+/g, '_')}_Resume.pdf`);
-  //   } finally { setIsDownloading(false); }
-  // };
+
+const downloadPDF = async () => {
+  if (!resumeRef.current) return;
+
+  setIsDownloading(true);
+
+  const element = resumeRef.current;
+
+  const opt = {
+    margin: 0,
+    filename: `${form.full_name}_Resume.pdf`,
+
+    image: {
+      type: "jpeg",
+      quality: 1,
+    },
+
+    html2canvas: {
+      scale: 2,
+      useCORS: true,
+      letterRendering: true,
+    },
+
+    jsPDF: {
+      unit: "mm",
+      format: "a4",
+      orientation: "portrait",
+    },
+
+    pagebreak: {
+      mode: ["css", "legacy"],
+      avoid: ["section", ".avoid-break"],
+    },
+  };
+
+  await window.html2pdf()
+    .set(opt)
+    .from(element)
+    .save();
+
+  setIsDownloading(false);
+};
+
 
   return (
     <div className="flex h-screen bg-slate-200 overflow-hidden font-sans">
@@ -393,7 +393,7 @@ export default function App() {
 
       {/* PREVIEW PANEL */}
       <div className="flex-1 bg-slate-300 p-8 overflow-y-auto flex justify-center items-start">
-        <div ref={resumeRef} className="w-[210mm] min-h-[297mm] bg-white shadow-2xl flex flex-col text-slate-800 p-0 m-0">
+        <div ref={resumeRef} className="resume1-page w-[210mm] min-h-[297mm] bg-white shadow-2xl flex flex-col text-slate-800 p-0 m-0">
           
           {/* MODERN HEADER */}
           <header className="px-12 py-12">

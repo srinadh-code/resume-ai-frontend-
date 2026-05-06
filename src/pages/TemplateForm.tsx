@@ -761,13 +761,7 @@ import {
   Loader2,
 } from "lucide-react";
 
-declare global {
-  interface Window {
-    html2pdf: any;
-  }
-}
-
-const SectionHeader = ({ icon: Icon, title, isOpen, onToggle }: any) => (
+const SectionHeader = ({ icon: Icon, title, isOpen, onToggle }) => (
   <button
     onClick={onToggle}
     className="w-full flex items-center justify-between p-4 bg-white border border-slate-200 rounded-t-xl hover:bg-slate-50 transition-colors"
@@ -794,7 +788,7 @@ const InputField = ({
   onChange,
   type = "text",
   isTextArea = false,
-}: any) => (
+}) => (
   <div className="space-y-1.5 w-full">
     <label className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">
       {label}
@@ -819,12 +813,12 @@ const InputField = ({
   </div>
 );
 
-export default function App() {
-  const resumeRef = useRef<HTMLDivElement | null>(null);
+export default function TemplateForm() {
+  const resumeRef = useRef(null);
   const [isDownloading, setIsDownloading] = useState(false);
   const [libsLoaded, setLibsLoaded] = useState(false);
 
-  const [form, setForm] = useState<any>({
+  const [form, setForm] = useState({
     full_name: "sria",
     email: "sria@example.com",
     phone: "+1 234 567 890",
@@ -849,7 +843,7 @@ export default function App() {
     customSections: [],
   });
 
-  const [activeSections, setActiveSections] = useState<any>({
+  const [activeSections, setActiveSections] = useState({
     basic: true,
     skills: true,
     experience: true,
@@ -859,7 +853,7 @@ export default function App() {
   });
 
   useEffect(() => {
-    const loadScript = (src: string) => {
+    const loadScript = (src) => {
       return new Promise((resolve) => {
         const script = document.createElement("script");
         script.src = src;
@@ -872,36 +866,31 @@ export default function App() {
       loadScript(
         "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
       ),
-    ]).then(() => {
-      setLibsLoaded(true);
-    });
+    ]).then(() => setLibsLoaded(true));
   }, []);
 
-  const toggleSection = (sect: string) =>
-    setActiveSections((prev: any) => ({ ...prev, [sect]: !prev[sect] }));
+  const toggleSection = (sect) => {
+    setActiveSections((prev) => ({ ...prev, [sect]: !prev[sect] }));
+  };
 
-  const addItem = (field: string, obj: any) =>
-    setForm((prev: any) => ({ ...prev, [field]: [...prev[field], obj] }));
+  const addItem = (field, obj) => {
+    setForm((prev) => ({ ...prev, [field]: [...prev[field], obj] }));
+  };
 
-  const removeItem = (field: string, index: number) => {
+  const removeItem = (field, index) => {
     const updated = [...form[field]];
     updated.splice(index, 1);
     setForm({ ...form, [field]: updated });
   };
 
-  const handleArrayChange = (
-    field: string,
-    index: number,
-    key: string,
-    value: string
-  ) => {
+  const handleArrayChange = (field, index, key, value) => {
     const updated = [...form[field]];
     updated[index][key] = value;
     setForm({ ...form, [field]: updated });
   };
 
   const addCustomSection = () => {
-    setForm((prev: any) => ({
+    setForm((prev) => ({
       ...prev,
       customSections: [
         ...prev.customSections,
@@ -910,17 +899,13 @@ export default function App() {
     }));
   };
 
-  const addCustomItem = (sectionIndex: number) => {
+  const addCustomItem = (sectionIndex) => {
     const updated = [...form.customSections];
     updated[sectionIndex].items.push("");
     setForm({ ...form, customSections: updated });
   };
 
-  const handleCustomChange = (
-    sectionIndex: number,
-    itemIndex: number,
-    value: string
-  ) => {
+  const handleCustomChange = (sectionIndex, itemIndex, value) => {
     const updated = [...form.customSections];
     updated[sectionIndex].items[itemIndex] = value;
     setForm({ ...form, customSections: updated });
@@ -931,23 +916,27 @@ export default function App() {
 
     setIsDownloading(true);
 
-    const element = resumeRef.current;
-
     const opt = {
       margin: 0,
       filename: `${form.full_name.replace(/\s+/g, "_")}_Resume.pdf`,
-      image: { type: "jpeg", quality: 0.98 },
+
+      image: {
+        type: "jpeg",
+        quality: 0.98,
+      },
+
       html2canvas: {
         scale: 2,
         useCORS: true,
-        letterRendering: true,
         scrollY: 0,
       },
+
       jsPDF: {
         unit: "mm",
         format: "a4",
         orientation: "portrait",
       },
+
       pagebreak: {
         mode: ["css", "legacy"],
       },
@@ -956,14 +945,14 @@ export default function App() {
     window
       .html2pdf()
       .set(opt)
-      .from(element)
+      .from(resumeRef.current)
       .save()
       .finally(() => setIsDownloading(false));
   };
 
   return (
     <div className="flex h-screen bg-slate-100 overflow-hidden font-sans">
-      {/* LEFT SIDE FORM */}
+      {/* LEFT FORM */}
       <div className="w-full md:w-[450px] lg:w-[550px] h-full bg-white shadow-xl flex flex-col z-10">
         <header className="p-6 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0">
           <div className="flex items-center gap-2">
@@ -1005,7 +994,7 @@ export default function App() {
                   label="Full Name"
                   placeholder="Jane Doe"
                   value={form.full_name}
-                  onChange={(e: any) =>
+                  onChange={(e) =>
                     setForm({ ...form, full_name: e.target.value })
                   }
                 />
@@ -1015,7 +1004,7 @@ export default function App() {
                     label="Email"
                     placeholder="jane@example.com"
                     value={form.email}
-                    onChange={(e: any) =>
+                    onChange={(e) =>
                       setForm({ ...form, email: e.target.value })
                     }
                   />
@@ -1024,7 +1013,7 @@ export default function App() {
                     label="Phone"
                     placeholder="+1 234..."
                     value={form.phone}
-                    onChange={(e: any) =>
+                    onChange={(e) =>
                       setForm({ ...form, phone: e.target.value })
                     }
                   />
@@ -1034,7 +1023,7 @@ export default function App() {
                   label="Location"
                   placeholder="San Francisco, CA"
                   value={form.location}
-                  onChange={(e: any) =>
+                  onChange={(e) =>
                     setForm({ ...form, location: e.target.value })
                   }
                 />
@@ -1043,7 +1032,7 @@ export default function App() {
                   label="LinkedIn"
                   placeholder="https://linkedin.com/in/yourname"
                   value={form.linkedin}
-                  onChange={(e: any) =>
+                  onChange={(e) =>
                     setForm({ ...form, linkedin: e.target.value })
                   }
                 />
@@ -1052,7 +1041,7 @@ export default function App() {
                   label="GitHub"
                   placeholder="https://github.com/yourname"
                   value={form.github}
-                  onChange={(e: any) =>
+                  onChange={(e) =>
                     setForm({ ...form, github: e.target.value })
                   }
                 />
@@ -1062,7 +1051,7 @@ export default function App() {
                   isTextArea
                   placeholder="Describe your career goals..."
                   value={form.summary}
-                  onChange={(e: any) =>
+                  onChange={(e) =>
                     setForm({ ...form, summary: e.target.value })
                   }
                 />
@@ -1081,7 +1070,7 @@ export default function App() {
 
             {activeSections.experience && (
               <div className="p-5 border border-t-0 border-slate-200 rounded-b-xl bg-white space-y-6">
-                {form.experiences.map((exp: any, i: number) => (
+                {form.experiences.map((exp, i) => (
                   <div
                     key={i}
                     className="relative p-4 rounded-xl border border-slate-100 bg-slate-50/30 space-y-3 group"
@@ -1097,7 +1086,7 @@ export default function App() {
                       <InputField
                         label="Job Title"
                         value={exp.job_title}
-                        onChange={(e: any) =>
+                        onChange={(e) =>
                           handleArrayChange(
                             "experiences",
                             i,
@@ -1110,7 +1099,7 @@ export default function App() {
                       <InputField
                         label="Company"
                         value={exp.company}
-                        onChange={(e: any) =>
+                        onChange={(e) =>
                           handleArrayChange(
                             "experiences",
                             i,
@@ -1125,7 +1114,7 @@ export default function App() {
                       label="Period"
                       placeholder="2020 - Present"
                       value={exp.period}
-                      onChange={(e: any) =>
+                      onChange={(e) =>
                         handleArrayChange(
                           "experiences",
                           i,
@@ -1166,7 +1155,7 @@ export default function App() {
             {activeSections.skills && (
               <div className="p-5 border border-t-0 border-slate-200 rounded-b-xl bg-white space-y-4">
                 <div className="flex flex-wrap gap-2">
-                  {form.skills.map((s: any, i: number) => (
+                  {form.skills.map((s, i) => (
                     <div
                       key={i}
                       className="flex items-center gap-2 bg-slate-100 p-2 rounded-lg border border-slate-200"
@@ -1174,7 +1163,7 @@ export default function App() {
                       <input
                         className="bg-transparent text-sm font-medium outline-none w-24"
                         value={s.name}
-                        onChange={(e: any) =>
+                        onChange={(e) =>
                           handleArrayChange("skills", i, "name", e.target.value)
                         }
                       />
@@ -1210,7 +1199,7 @@ export default function App() {
 
             {activeSections.education && (
               <div className="p-5 border border-t-0 border-slate-200 rounded-b-xl bg-white space-y-6">
-                {(form.educations || []).map((edu: any, i: number) => (
+                {(form.educations || []).map((edu, i) => (
                   <div
                     key={i}
                     className="relative p-4 rounded-xl border border-slate-100 bg-slate-50/30 space-y-3"
@@ -1225,7 +1214,7 @@ export default function App() {
                     <InputField
                       label="Degree"
                       value={edu.degree}
-                      onChange={(e: any) =>
+                      onChange={(e) =>
                         handleArrayChange(
                           "educations",
                           i,
@@ -1238,7 +1227,7 @@ export default function App() {
                     <InputField
                       label="Institution"
                       value={edu.institution}
-                      onChange={(e: any) =>
+                      onChange={(e) =>
                         handleArrayChange(
                           "educations",
                           i,
@@ -1251,7 +1240,7 @@ export default function App() {
                     <InputField
                       label="Period"
                       value={edu.period}
-                      onChange={(e: any) =>
+                      onChange={(e) =>
                         handleArrayChange(
                           "educations",
                           i,
@@ -1290,7 +1279,7 @@ export default function App() {
 
             {activeSections.projects && (
               <div className="p-5 border border-t-0 border-slate-200 rounded-b-xl bg-white space-y-6">
-                {(form.projects || []).map((p: any, i: number) => (
+                {(form.projects || []).map((p, i) => (
                   <div
                     key={i}
                     className="relative p-4 rounded-xl border border-slate-100 bg-slate-50/30 space-y-3"
@@ -1305,7 +1294,7 @@ export default function App() {
                     <InputField
                       label="Project Title"
                       value={p.title}
-                      onChange={(e: any) =>
+                      onChange={(e) =>
                         handleArrayChange("projects", i, "title", e.target.value)
                       }
                     />
@@ -1314,7 +1303,7 @@ export default function App() {
                       label="Technologies Used"
                       placeholder="React, Django"
                       value={p.technologies}
-                      onChange={(e: any) =>
+                      onChange={(e) =>
                         handleArrayChange(
                           "projects",
                           i,
@@ -1328,7 +1317,7 @@ export default function App() {
                       label="Project Duration"
                       placeholder="Jan 2024 - Mar 2024"
                       value={p.period}
-                      onChange={(e: any) =>
+                      onChange={(e) =>
                         handleArrayChange("projects", i, "period", e.target.value)
                       }
                     />
@@ -1337,7 +1326,7 @@ export default function App() {
                       label="Project Link"
                       placeholder="https://yourproject.com"
                       value={p.link}
-                      onChange={(e: any) =>
+                      onChange={(e) =>
                         handleArrayChange("projects", i, "link", e.target.value)
                       }
                     />
@@ -1346,7 +1335,7 @@ export default function App() {
                       label="Description"
                       placeholder="Project description"
                       value={p.description}
-                      onChange={(e: any) =>
+                      onChange={(e) =>
                         handleArrayChange(
                           "projects",
                           i,
@@ -1376,7 +1365,7 @@ export default function App() {
             )}
           </div>
 
-          {/* CUSTOM SECTIONS */}
+          {/* CUSTOM */}
           <div className="space-y-4">
             <SectionHeader
               icon={FileText}
@@ -1387,24 +1376,24 @@ export default function App() {
 
             {activeSections.custom && (
               <div className="p-5 border border-t-0 border-slate-200 rounded-b-xl bg-white space-y-6">
-                {(form.customSections || []).map((section: any, i: number) => (
+                {(form.customSections || []).map((section, i) => (
                   <div key={i} className="space-y-3 border p-3 rounded-lg">
                     <InputField
                       label="Section Title"
                       value={section.title}
-                      onChange={(e: any) => {
+                      onChange={(e) => {
                         const updated = [...form.customSections];
                         updated[i].title = e.target.value;
                         setForm({ ...form, customSections: updated });
                       }}
                     />
 
-                    {section.items.map((item: string, j: number) => (
+                    {section.items.map((item, j) => (
                       <InputField
                         key={j}
                         label={`Item ${j + 1}`}
                         value={item}
-                        onChange={(e: any) =>
+                        onChange={(e) =>
                           handleCustomChange(i, j, e.target.value)
                         }
                       />
@@ -1431,13 +1420,12 @@ export default function App() {
         </div>
       </div>
 
-      {/* RIGHT SIDE PREVIEW */}
+      {/* RIGHT PREVIEW */}
       <div className="hidden md:flex flex-1 bg-slate-200 p-10 overflow-y-auto justify-center">
         <div
           ref={resumeRef}
-          className="resume-page w-[210mm] h-[297mm] bg-white shadow-2xl p-[14mm] text-slate-800 overflow-hidden"
+          className="resume-page w-[210mm] bg-white shadow-2xl p-[12mm] text-slate-800"
         >
-          {/* HEADER */}
           <div className="border-b-4 border-slate-800 pb-5 mb-5">
             <h1 className="text-4xl font-black uppercase mb-2">
               {form.full_name || "Your Name"}
@@ -1452,6 +1440,7 @@ export default function App() {
                 <a
                   href={form.linkedin}
                   target="_blank"
+                  rel="noreferrer"
                   className="text-blue-600 underline break-all"
                 >
                   {form.linkedin}
@@ -1462,6 +1451,7 @@ export default function App() {
                 <a
                   href={form.github}
                   target="_blank"
+                  rel="noreferrer"
                   className="text-blue-600 underline break-all"
                 >
                   {form.github}
@@ -1470,7 +1460,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* SUMMARY */}
           {form.summary && (
             <section className="no-break mb-4">
               <div className="flex items-center gap-2 mb-2">
@@ -1479,12 +1468,10 @@ export default function App() {
                 </h2>
                 <div className="flex-1 h-px bg-gray-300"></div>
               </div>
-
               <p className="text-sm">{form.summary}</p>
             </section>
           )}
 
-          {/* EDUCATION */}
           {form.educations?.length > 0 && (
             <section className="no-break mb-4">
               <div className="flex items-center gap-2 mb-2">
@@ -1494,7 +1481,7 @@ export default function App() {
                 <div className="flex-1 h-px bg-gray-300"></div>
               </div>
 
-              {form.educations.map((edu: any, i: number) => (
+              {form.educations.map((edu, i) => (
                 <div key={i} className="flex justify-between mb-2 gap-4">
                   <p className="font-semibold text-sm">
                     {edu.degree} —{" "}
@@ -1506,7 +1493,6 @@ export default function App() {
             </section>
           )}
 
-          {/* SKILLS */}
           {form.skills?.length > 0 && (
             <section className="no-break mb-4">
               <div className="flex items-center gap-2 mb-2">
@@ -1517,7 +1503,7 @@ export default function App() {
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {form.skills.map((s: any, i: number) => (
+                {form.skills.map((s, i) => (
                   <span key={i} className="px-2 py-1 border text-xs rounded">
                     {s.name}
                   </span>
@@ -1526,7 +1512,6 @@ export default function App() {
             </section>
           )}
 
-          {/* PROJECTS */}
           {form.projects?.length > 0 && (
             <section className="no-break mb-4">
               <div className="flex items-center gap-2 mb-3">
@@ -1536,7 +1521,7 @@ export default function App() {
                 <div className="flex-1 h-px bg-gray-300"></div>
               </div>
 
-              {form.projects.map((p: any, i: number) => (
+              {form.projects.map((p, i) => (
                 <div key={i} className="mb-3">
                   <p className="font-semibold text-slate-900 text-sm">
                     {p.title}
@@ -1560,6 +1545,7 @@ export default function App() {
                     <a
                       href={p.link}
                       target="_blank"
+                      rel="noreferrer"
                       className="text-blue-600 text-xs underline"
                     >
                       {p.link}
@@ -1570,8 +1556,8 @@ export default function App() {
                     <ul className="list-disc ml-5 mt-1 text-xs text-gray-600 space-y-1">
                       {p.description
                         .split(/\n|\.\s+/)
-                        .filter((line: string) => line.trim() !== "")
-                        .map((line: string, index: number) => (
+                        .filter((line) => line.trim() !== "")
+                        .map((line, index) => (
                           <li key={index}>
                             {line
                               .replace(/^\d+\.\s*/, "")
@@ -1585,10 +1571,9 @@ export default function App() {
             </section>
           )}
 
-          {/* CUSTOM */}
           {form.customSections?.length > 0 && (
             <section className="no-break mb-4">
-              {form.customSections.map((section: any, i: number) => (
+              {form.customSections.map((section, i) => (
                 <div key={i} className="mb-3">
                   <div className="flex items-center gap-2 mb-2">
                     <h2 className="text-sm font-bold text-blue-600 uppercase">
@@ -1597,7 +1582,7 @@ export default function App() {
                     <div className="flex-1 h-px bg-gray-300"></div>
                   </div>
 
-                  {section.items.map((item: string, j: number) => (
+                  {section.items.map((item, j) => (
                     <p key={j} className="text-xs">
                       • {item}
                     </p>
@@ -1607,7 +1592,6 @@ export default function App() {
             </section>
           )}
 
-          {/* EXPERIENCE */}
           {form.experiences?.length > 0 && (
             <section className="no-break mb-4">
               <div className="flex items-center gap-2 mb-2">
@@ -1617,7 +1601,7 @@ export default function App() {
                 <div className="flex-1 h-px bg-gray-300"></div>
               </div>
 
-              {form.experiences.map((exp: any, i: number) => (
+              {form.experiences.map((exp, i) => (
                 <div key={i} className="flex justify-between mb-2 gap-4">
                   <p className="font-semibold text-sm">
                     {exp.job_title} —{" "}
