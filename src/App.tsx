@@ -18,13 +18,13 @@ import Profile from "./pages/Profile";
 import DashboardLayout from "./components/DashboardLayout";
 import NotFound from "./pages/NotFound";
 import History from "./pages/History";
-import Templates from "./pages/Templates";
-import TemplateForm from "./pages/TemplateForm";
-import Template2Form from "./pages/Template2Form";
-import Template3Form from "./pages/Template3Form";
-import Template4Form from "./pages/Template4Form";
-import TemplatePreview from "./pages/ResumePreview";
-import ResumePreview from "./pages/ResumePreview";
+// import Templates from "./pages/Templates";
+// import TemplateForm from "./pages/TemplateForm";
+// import Template2Form from "./pages/Template2Form";
+// import Template3Form from "./pages/Template3Form";
+// import Template4Form from "./pages/Template4Form";
+// import TemplatePreview from "./pages/ResumePreview";
+// import ResumePreview from "./pages/ResumePreview";
 
 
 const queryClient = new QueryClient();
@@ -91,17 +91,17 @@ const App = () => (
                 </DashboardLayout>
               }
             />
-            <Route
+            {/* <Route
   path="/templates"
   element={
     <DashboardLayout>
       <Templates />
     </DashboardLayout>
   }
-/>
+/> */}
 
 
-<Route
+{/* <Route
   path="/templates/1"
   element={
     <DashboardLayout>
@@ -135,16 +135,16 @@ const App = () => (
       <Template4Form />
     </DashboardLayout>
   }
-/>
+/> */}
 
-<Route
+{/* <Route
   path="/templates/:id/preview"
   element={
     <DashboardLayout>
       <ResumePreview data={{}} />
     </DashboardLayout>
   }
-/>
+/> */}
 
             <Route path="*" element={<NotFound />} />
           </Routes>

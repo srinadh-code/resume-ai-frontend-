@@ -5,7 +5,8 @@ import axios, { AxiosRequestHeaders } from "axios";
 
 //  Create API instance
 const API = axios.create({
-  baseURL: "https://resume-project-b.onrender.com/api/",
+  // baseURL: "https://resume-project-b.onrender.com/api/",
+  baseURL: "http://127.0.0.1:8000/api/"
   //  REMOVE Content-Type
 });
 

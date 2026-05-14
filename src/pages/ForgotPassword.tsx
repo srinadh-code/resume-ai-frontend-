@@ -40,8 +40,8 @@ const ForgotPassword = () => {
 
   const { toast } = useToast();
 
-  // const API_BASE = "http://127.0.0.1:8000/api/";
-   const API_BASE="https://resume-project-b.onrender.com/api/";
+  const API_BASE = "http://127.0.0.1:8000/api/";
+  //  const API_BASE="https://resume-project-b.onrender.com/api/";
 
   // STEP 1: Send OTP email
   const handleEmailSubmit = async (e: React.FormEvent) => {

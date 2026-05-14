@@ -180,8 +180,9 @@ const Resumes = () => {
 const downloadResume = (id: number) => {
   const backend =
     import.meta.env.VITE_BACKEND_URL ||
-    "https://resume-project-b.onrender.com";
-
+    // "https://resume-project-b.onrender.com";
+     "http://127.0.0.1:8000";
+    
   window.open(`${backend}/api/resumes/download/${id}/`, "_blank");
 };
 // const downloadResume = (id: number) => {

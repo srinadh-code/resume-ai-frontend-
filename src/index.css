@@ -159,9 +159,21 @@
   break-inside: auto;
   page-break-inside: auto;
 }
+/* .resume1-page section {
+  break-inside: avoid;
+  page-break-inside: avoid;
+} */
+
+/* Apply ONLY to resume */
 .resume1-page section {
   break-inside: avoid;
   page-break-inside: avoid;
 }
+
+/* Extra safety for layouts */
+.resume1-page div {
+  break-inside: avoid;
+}
+
 
 }

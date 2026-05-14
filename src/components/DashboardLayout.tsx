@@ -16,13 +16,13 @@ import {
   Sparkles,
   PanelLeftClose,
 } from "lucide-react";
-import { LayoutTemplate } from "lucide-react";
+// import { LayoutTemplate } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const baseNavItems = [
   { label: "Upload Resume", path: "/upload", icon: Upload },
   { label: "My Upload History", path: "/history", icon: History },
-  { label: "Resume Templates", path: "/templates", icon: LayoutTemplate },
+  // { label: "Resume Templates", path: "/templates", icon: LayoutTemplate },
   { label: "Profile", path: "/profile", icon: FileText },
 ];
 
