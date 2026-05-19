@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useSearchParams } from "react-router-dom";
 import { FileText, Download, Eye, Trash2, Bookmark } from "lucide-react";
-
+import AIAnalysisModal from "@/components/AIAnalysisModal";
 interface ResumeRow {
   id: number;
   name: string;
@@ -24,29 +24,15 @@ interface ResumeRow {
   is_bookmarked: boolean;
 }
 
-// const fixFileUrl = (url: string) => {
-//   const BASE = import.meta.env.VITE_BACKEND_URL || "https://resume-project-b.onrender.com";
 
-//   if (!url) return "";
 
-//   // If already correct backend URL
-//   if (url.startsWith(BASE)) return url;
-
-//   // If localhost stored in DB
-//   if (url.includes("127.0.0.1")) {
-//     return url.replace("http://127.0.0.1:8000", BASE);
-//   }
-
-//   // If relative path
-//   if (url.startsWith("/")) {
-//     return BASE + url;
-//   }
-
-//   return `${BASE}/${url}`;
-// };
 const Resumes = () => {
   const [resumes, setResumes] = useState<ResumeRow[]>([]);
-  
+  const [openModal, setOpenModal] =
+  useState(false);
+
+const [selectedResumeId, setSelectedResumeId] =
+  useState<number | null>(null);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -168,11 +154,7 @@ const Resumes = () => {
     }
   };
 
-  // ACTIONS
-  // const downloadResume = (id: number) => {
-  //   const backend = import.meta.env.VITE_BACKEND_URL || "http://127.0.0.1:8000";
-  //   window.open(`${backend}/api/resumes/download/${id}/`, "_blank");
-  // };
+
 
   const viewResume = (url: string) => {
   window.open(url, "_blank");
@@ -185,13 +167,6 @@ const downloadResume = (id: number) => {
     
   window.open(`${backend}/api/resumes/download/${id}/`, "_blank");
 };
-// const downloadResume = (id: number) => {
-//   const backend =
-//     import.meta.env.VITE_BACKEND_URL ||
-//     "https://resume-project-b.onrender.com";
-
-//   window.open(`${backend}/api/resumes/download/${id}/`, "_blank");
-// };
 
   const deleteResume = async (id: number) => {
     const confirmDelete = window.confirm("Are you sure you want to delete?");
@@ -225,12 +200,7 @@ const downloadResume = (id: number) => {
         <p>{resumes.length} results</p>
       </div>
 
-      {/* <input
-        placeholder="Search..."
-        value={inputValue}
-        onChange={(e) => setInputValue(e.target.value)}
-        className="w-full border px-3 py-2 rounded-md"
-      /> */}
+   
       <input
   ref={inputRef}
   placeholder="Search..."
@@ -283,6 +253,7 @@ const downloadResume = (id: number) => {
               <TableHead>Email</TableHead>
               <TableHead>Experience</TableHead>
               <TableHead>Skills</TableHead>
+              <TableHead>AI Analysis</TableHead>
               <TableHead>Actions</TableHead>
             </TableRow>
           </TableHeader>
@@ -295,7 +266,21 @@ const downloadResume = (id: number) => {
                 <TableCell>{r.experience} yrs</TableCell>
                 <TableCell>{r.skills}</TableCell>
 
-                <TableCell className="flex gap-2">
+<TableCell>
+
+  <Button
+    onClick={() => {
+      setSelectedResumeId(r.id);
+      setOpenModal(true);
+    }}
+    className="bg-indigo-100 text-indigo-700 hover:bg-indigo-200"
+  >
+    AI Analysis
+  </Button>
+
+</TableCell>
+
+<TableCell className="flex gap-2">
                  <Button size="icon" variant="ghost" onClick={() => viewResume(r.file_url)}>
   <Eye className="w-4 h-4" />
 </Button>
@@ -327,8 +312,18 @@ const downloadResume = (id: number) => {
           </TableBody>
         </Table>
       )}
-    </div>
-  );
+    {selectedResumeId && (
+
+  <AIAnalysisModal
+    resumeId={selectedResumeId}
+    isOpen={openModal}
+    onClose={() => setOpenModal(false)}
+  />
+
+)}
+
+</div>
+);
 };
 
 export default Resumes;
